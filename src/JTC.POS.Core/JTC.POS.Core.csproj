@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net6.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>JTC.POS.Core</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="BCrypt.Net-Next" Version="4.0.3" />
+    <PackageReference Include="Microsoft.Extensions.Logging.Abstractions" Version="8.0.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\JTC.POS.Models\JTC.POS.Models.csproj" />
+    <ProjectReference Include="..\JTC.POS.Data\JTC.POS.Data.csproj" />
+    <ProjectReference Include="..\JTC.POS.Common\JTC.POS.Common.csproj" />
+  </ItemGroup>
+
+</Project>

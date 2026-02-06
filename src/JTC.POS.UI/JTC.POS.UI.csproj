@@ -1,0 +1,47 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net6.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <UseWPF>true</UseWPF>
+    <UseWPF>true</UseWPF>
+    <AssemblyName>JTC.POS</AssemblyName>
+    <RootNamespace>JTC.POS.UI</RootNamespace>
+    <Version>1.0.0</Version>
+    <Company>JTC Solutions</Company>
+    <Product>JTC POS System</Product>
+    <Description>Professional Point-of-Sale System for JUNAID TELECOM</Description>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="CommunityToolkit.Mvvm" Version="8.2.2" />
+    <PackageReference Include="MaterialDesignThemes" Version="4.9.0" />
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="8.0.0" />
+    <PackageReference Include="Microsoft.Extensions.Configuration" Version="8.0.0" />
+    <PackageReference Include="Microsoft.Extensions.Configuration.Json" Version="8.0.0" />
+    <PackageReference Include="Serilog" Version="3.1.1" />
+    <PackageReference Include="Serilog.Sinks.File" Version="5.0.0" />
+    <PackageReference Include="Serilog.Extensions.Logging" Version="8.0.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\JTC.POS.Core\JTC.POS.Core.csproj" />
+    <ProjectReference Include="..\JTC.POS.Data\JTC.POS.Data.csproj" />
+    <ProjectReference Include="..\JTC.POS.Models\JTC.POS.Models.csproj" />
+    <ProjectReference Include="..\JTC.POS.Common\JTC.POS.Common.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Update="appsettings.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+  </ItemGroup>
+
+  <ItemGroup>
+    <Resource Include="Resources\Images\*.png" />
+    <Resource Include="Resources\Images\*.ico" />
+    <Resource Include="Resources\Fonts\*.ttf" />
+  </ItemGroup>
+
+</Project>
