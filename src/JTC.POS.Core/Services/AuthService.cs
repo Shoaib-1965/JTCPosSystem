@@ -18,8 +18,8 @@ public class AuthService : IAuthService
     private readonly IAuditService _auditService;
     private UserSession? _currentSession;
 
-    private const int MaxFailedAttempts = 5;
-    private const int LockoutMinutes = 30;
+    private const int MaxFailedAttempts = 10;
+    private const int LockoutMinutes = 10;
 
     public AuthService(JtcPosDbContext context, ILogger<AuthService> logger, IAuditService auditService)
     {

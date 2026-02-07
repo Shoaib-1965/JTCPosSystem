@@ -1,0 +1,36 @@
+<UserControl x:Class="JTC.POS.UI.Views.Suppliers.SuppliersView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d"
+             d:DesignHeight="700" d:DesignWidth="1000">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <!-- Header -->
+        <Grid Grid.Row="0" Margin="0,0,0,20">
+            <StackPanel>
+                <TextBlock Text="Supplier Management" FontSize="24" FontWeight="SemiBold" Foreground="#212121" />
+                <TextBlock Text="Manage your product suppliers and vendors" FontSize="14" Foreground="#757575" />
+            </StackPanel>
+            
+            <StackPanel HorizontalAlignment="Right" Orientation="Horizontal">
+                <Button Content="+ NEW SUPPLIER" Style="{StaticResource PrimaryButton}" />
+            </StackPanel>
+        </Grid>
+
+        <!-- Placeholder Content -->
+        <Border Grid.Row="1" Style="{StaticResource CardStyle}">
+            <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
+                <materialDesign:PackIcon Kind="Truck" Width="80" Height="80" Foreground="#E0E0E0" HorizontalAlignment="Center"/>
+                <TextBlock Text="Suppliers Module" FontSize="24" Foreground="#9E9E9E" Margin="0,20,0,0" HorizontalAlignment="Center"/>
+                <TextBlock Text="Vendor management will be available here." Foreground="#BDBDBD" HorizontalAlignment="Center"/>
+            </StackPanel>
+        </Border>
+    </Grid>
+</UserControl>

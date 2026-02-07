@@ -1,0 +1,16 @@
+<UserControl x:Class="JTC.POS.UI.Views.Reports.ReportsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d"
+             d:DesignHeight="700" d:DesignWidth="1000">
+    <Grid>
+        <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
+            <materialDesign:PackIcon Kind="ChartBox" Width="80" Height="80" Foreground="#E0E0E0" HorizontalAlignment="Center"/>
+            <TextBlock Text="Reports Module" FontSize="24" Foreground="#9E9E9E" Margin="0,20,0,0" HorizontalAlignment="Center"/>
+            <TextBlock Text="Sales, Profit, and Inventory reports will be available here." Foreground="#BDBDBD" HorizontalAlignment="Center"/>
+        </StackPanel>
+    </Grid>
+</UserControl>

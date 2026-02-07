@@ -4,6 +4,14 @@
         xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
         xmlns:dashboard="clr-namespace:JTC.POS.UI.Views.Dashboard"
         xmlns:sales="clr-namespace:JTC.POS.UI.Views.Sales"
+        xmlns:products="clr-namespace:JTC.POS.UI.Views.Products"
+        xmlns:customers="clr-namespace:JTC.POS.UI.Views.Customers"
+        xmlns:inventory="clr-namespace:JTC.POS.UI.Views.Inventory"
+        xmlns:reports="clr-namespace:JTC.POS.UI.Views.Reports"
+        xmlns:settings="clr-namespace:JTC.POS.UI.Views.Settings"
+        xmlns:suppliers="clr-namespace:JTC.POS.UI.Views.Suppliers"
+        xmlns:repairs="clr-namespace:JTC.POS.UI.Views.Repairs"
+        xmlns:purchases="clr-namespace:JTC.POS.UI.Views.Purchases"
         Title="JTC POS System - JUNAID TELECOM"
         Height="800" Width="1400"
         MinHeight="700" MinWidth="1200"
@@ -217,6 +225,55 @@
                                 <Setter Property="Content">
                                     <Setter.Value>
                                         <sales:SalesView />
+                                    </Setter.Value>
+                                </Setter>
+                            </DataTrigger>
+                            <DataTrigger Binding="{Binding CurrentViewName}" Value="Products">
+                                <Setter Property="Content">
+                                    <Setter.Value>
+                                        <products:ProductsView />
+                                    </Setter.Value>
+                                </Setter>
+                            </DataTrigger>
+                            <DataTrigger Binding="{Binding CurrentViewName}" Value="Customers">
+                                <Setter Property="Content">
+                                    <Setter.Value>
+                                        <customers:CustomersView />
+                                    </Setter.Value>
+                                </Setter>
+                            </DataTrigger>
+                            <DataTrigger Binding="{Binding CurrentViewName}" Value="Inventory">
+                                <Setter Property="Content">
+                                    <Setter.Value>
+                                        <inventory:InventoryView />
+                                    </Setter.Value>
+                                </Setter>
+                            </DataTrigger>
+                            <DataTrigger Binding="{Binding CurrentViewName}" Value="Reports">
+                                <Setter Property="Content">
+                                    <Setter.Value>
+                                        <reports:ReportsView />
+                                    </Setter.Value>
+                                </Setter>
+                            </DataTrigger>
+                            <DataTrigger Binding="{Binding CurrentViewName}" Value="Settings">
+                                <Setter Property="Content">
+                                    <Setter.Value>
+                                        <settings:SettingsView />
+                                    </Setter.Value>
+                                </Setter>
+                            </DataTrigger>
+                            <DataTrigger Binding="{Binding CurrentViewName}" Value="Suppliers">
+                                <Setter Property="Content">
+                                    <Setter.Value>
+                                        <suppliers:SuppliersView />
+                                    </Setter.Value>
+                                </Setter>
+                            </DataTrigger>
+                            <DataTrigger Binding="{Binding CurrentViewName}" Value="Repairs">
+                                <Setter Property="Content">
+                                    <Setter.Value>
+                                        <repairs:RepairsView />
                                     </Setter.Value>
                                 </Setter>
                             </DataTrigger>
