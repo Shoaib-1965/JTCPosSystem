@@ -149,8 +149,13 @@ public class NavButtonStyleConverter : IValueConverter
         var current = value?.ToString();
         var target = parameter?.ToString();
         
-        // Return style key name - actual binding in XAML handles style lookup
-        return current == target ? "NavButtonActive" : "NavButton";
+        // Return actual Style object from application resources
+        var styleKey = current == target ? "NavButtonActive" : "NavButton";
+        
+        if (Application.Current?.TryFindResource(styleKey) is Style style)
+            return style;
+        
+        return DependencyProperty.UnsetValue;
     }
 
     public object ConvertBack(object value, Type targetType, object parameter, CultureInfo culture)
@@ -191,6 +196,28 @@ public class IndexConverter : IValueConverter
             }
         }
         return 0;
+    }
+
+    public object ConvertBack(object value, Type targetType, object parameter, CultureInfo culture)
+    {
+        throw new NotImplementedException();
+    }
+}
+
+/// <summary>
+/// Converts stock quantity to color
+/// </summary>
+public class StockToColorConverter : IValueConverter
+{
+    public object Convert(object value, Type targetType, object parameter, CultureInfo culture)
+    {
+        if (value is int qty)
+        {
+            if (qty <= 0) return "#F44336"; // Red
+            if (qty <= 5) return "#FF9800"; // Orange
+            return "#4CAF50"; // Green
+        }
+        return "#9E9E9E"; // Grey
     }
 
     public object ConvertBack(object value, Type targetType, object parameter, CultureInfo culture)

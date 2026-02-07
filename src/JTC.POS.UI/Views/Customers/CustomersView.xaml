@@ -33,18 +33,19 @@
 
             <!-- Actions -->
             <StackPanel Grid.Column="1" Orientation="Horizontal">
-                <Button Content="+ NEW CUSTOMER" Style="{StaticResource PrimaryButton}" />
+                <Button Content="+ NEW CUSTOMER" Style="{StaticResource PrimaryButton}" 
+                        Command="{Binding NewCustomerCommand}"/>
             </StackPanel>
         </Grid>
 
         <!-- Customers List -->
         <Border Grid.Row="1" Style="{StaticResource CardStyle}" Padding="0">
-            <DataGrid ItemsSource="{Binding Customers}" Style="{StaticResource ModernDataGrid}"
+            <DataGrid ItemsSource="{Binding Customers}" SelectedItem="{Binding SelectedCustomer}" Style="{StaticResource ModernDataGrid}"
                       AutoGenerateColumns="False" CanUserAddRows="False" IsReadOnly="True">
                 <DataGrid.Columns>
                     <DataGridTextColumn Header="Customer Name" Binding="{Binding CustomerName}" Width="*" />
-                    <DataGridTextColumn Header="Phone" Binding="{Binding PhoneNumber}" Width="150" />
-                    <DataGridTextColumn Header="Type" Binding="{Binding CustomerType}" Width="120" />
+                    <DataGridTextColumn Header="Phone" Binding="{Binding Phone}" Width="150" />
+                    <DataGridTextColumn Header="Type" Binding="{Binding TierName}" Width="120" />
                     <DataGridTextColumn Header="Credit Limit" Binding="{Binding CreditLimit, StringFormat='Rs. {0:N0}'}" Width="120" />
                     
                     <DataGridTextColumn Header="Balance" Binding="{Binding CurrentBalance, StringFormat='Rs. {0:N0}'}" Width="120">
@@ -66,10 +67,14 @@
                         <DataGridTemplateColumn.CellTemplate>
                             <DataTemplate>
                                 <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
-                                    <Button Style="{StaticResource MaterialDesignIconButton}" ToolTip="View Ledger">
+                                    <Button Style="{StaticResource MaterialDesignIconButton}" ToolTip="View Ledger"
+                                            Command="{Binding DataContext.ViewLedgerCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                                            CommandParameter="{Binding}">
                                         <materialDesign:PackIcon Kind="BookOpenVariant" Width="16" Height="16" Foreground="#3F51B5" />
                                     </Button>
-                                    <Button Style="{StaticResource MaterialDesignIconButton}" ToolTip="Edit">
+                                    <Button Style="{StaticResource MaterialDesignIconButton}" ToolTip="Edit"
+                                            Command="{Binding DataContext.EditCustomerCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                                            CommandParameter="{Binding}">
                                         <materialDesign:PackIcon Kind="Pencil" Width="16" Height="16" Foreground="#757575" />
                                     </Button>
                                 </StackPanel>

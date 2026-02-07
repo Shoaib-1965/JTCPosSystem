@@ -18,7 +18,7 @@ public partial class DashboardView : UserControl
     {
         if (DataContext is ViewModels.DashboardViewModel vm)
         {
-            await vm.LoadDataCommand.ExecuteAsync(null);
+            await vm.RefreshCommand.ExecuteAsync(null);
         }
     }
 }

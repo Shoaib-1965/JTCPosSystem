@@ -172,5 +172,6 @@ public class CustomerListDto
     public string CustomerName { get; set; } = string.Empty;
     public string? Phone { get; set; }
     public string? TierName { get; set; }
+    public decimal CreditLimit { get; set; }
     public decimal CurrentBalance { get; set; }
 }

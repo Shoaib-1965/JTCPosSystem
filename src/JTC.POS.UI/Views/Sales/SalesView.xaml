@@ -60,7 +60,7 @@
                              FontSize="16" />
 
                     <!-- Search Results Popup -->
-                    <Popup IsOpen="{Binding SearchResults.Count, Converter={StaticResource CountToBoolConverter}}"
+                    <Popup IsOpen="{Binding SearchResults.Count, Converter={StaticResource CountToBoolConverter}, Mode=OneWay}"
                            PlacementTarget="{Binding ElementName=SearchBox}"
                            Placement="Bottom"
                            StaysOpen="False"

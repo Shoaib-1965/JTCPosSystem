@@ -144,43 +144,6 @@ public class DashboardService : IDashboardService
 }
 
 /// <summary>
-/// Audit logging service
-/// </summary>
-public class AuditService : IAuditService
-{
-    private readonly JtcPosDbContext _context;
-    private readonly IAuthService _authService;
-
-    public AuditService(JtcPosDbContext context, IAuthService authService)
-    {
-        _context = context;
-        _authService = authService;
-    }
-
-    public async Task LogAsync(string action, string? tableName = null, string? recordId = null,
-        string? oldValues = null, string? newValues = null)
-    {
-        var session = _authService.GetCurrentSession();
-
-        var log = new AuditLog
-        {
-            UserId = session?.UserId,
-            Username = session?.Username,
-            Action = action,
-            TableName = tableName,
-            RecordId = recordId,
-            OldValues = oldValues,
-            NewValues = newValues,
-            MachineName = Environment.MachineName,
-            CreatedAt = DateTime.Now
-        };
-
-        _context.AuditLogs.Add(log);
-        await _context.SaveChangesAsync();
-    }
-}
-
-/// <summary>
 /// Settings service for application configuration
 /// </summary>
 public class SettingsService : ISettingsService
@@ -298,6 +261,7 @@ public class CustomerService : ICustomerService
                 CustomerName = c.CustomerName,
                 Phone = c.Phone,
                 TierName = c.PriceTier != null ? c.PriceTier.DisplayName : null,
+                CreditLimit = c.CreditLimit,
                 CurrentBalance = c.CurrentBalance
             })
             .ToListAsync();

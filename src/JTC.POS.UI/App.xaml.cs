@@ -52,16 +52,21 @@ public partial class App : Application
             try
             {
                 var db = scope.ServiceProvider.GetRequiredService<JtcPosDbContext>();
-                db.Database.EnsureCreated();
+                // db.Database.EnsureCreated(); // Moved inside DbInitializer
+                JTC.POS.Core.Data.DbInitializer.Initialize(db);
             }
             catch (Exception ex)
             {
-                Log.Error(ex, "Failed to ensure database creation");
+                Log.Error(ex, "Failed to initialize database");
                 MessageBox.Show($"Database initialization failed: {ex.Message}", "Startup Error", MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
 
         Log.Information("JTC POS System started");
+
+        // Create and show the login window manually (after DI is configured)
+        var loginWindow = new Views.LoginView();
+        loginWindow.Show();
     }
 
     private void ConfigureServices(IServiceCollection services, IConfiguration configuration)
@@ -83,7 +88,7 @@ public partial class App : Application
         });
 
         // Services (Order matters for dependencies)
-        services.AddSingleton<IAuthService, AuthService>();
+        services.AddScoped<IAuthService, AuthService>();
         services.AddScoped<IAuditService, AuditService>();
         services.AddScoped<IProductService, ProductService>();
         services.AddScoped<ISalesService, SalesService>();
