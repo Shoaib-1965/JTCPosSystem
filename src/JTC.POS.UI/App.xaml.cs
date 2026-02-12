@@ -95,6 +95,10 @@ public partial class App : Application
         services.AddScoped<ICustomerService, CustomerService>();
         services.AddScoped<IDashboardService, DashboardService>();
         services.AddScoped<ISettingsService, SettingsService>();
+        services.AddScoped<ISupplierService, SupplierService>();
+        services.AddScoped<ICategoryService, CategoryService>();
+        services.AddScoped<IRepairService, RepairService>();
+        services.AddScoped<IPurchaseService, PurchaseService>();
 
         // ViewModels
         services.AddTransient<LoginViewModel>();
@@ -106,6 +110,9 @@ public partial class App : Application
         services.AddTransient<InventoryViewModel>();
         services.AddTransient<ReportsViewModel>();
         services.AddTransient<SettingsViewModel>();
+        services.AddTransient<SuppliersViewModel>();
+        services.AddTransient<RepairsViewModel>();
+        services.AddTransient<PurchasesViewModel>();
     }
 
     protected override void OnExit(ExitEventArgs e)

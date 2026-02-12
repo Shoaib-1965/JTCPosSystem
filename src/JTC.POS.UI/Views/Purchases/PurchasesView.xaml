@@ -5,7 +5,8 @@
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              mc:Ignorable="d"
-             d:DesignHeight="700" d:DesignWidth="1000">
+             d:DesignHeight="700" d:DesignWidth="1000"
+             Loaded="UserControl_Loaded">
     <Grid>
         <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
             <materialDesign:PackIcon Kind="CartArrowDown" Width="80" Height="80" Foreground="#E0E0E0" HorizontalAlignment="Center"/>

@@ -175,3 +175,22 @@ public class CustomerListDto
     public decimal CreditLimit { get; set; }
     public decimal CurrentBalance { get; set; }
 }
+
+/// <summary>
+/// Repair job list item
+/// </summary>
+public class RepairListDto
+{
+    public int RepairId { get; set; }
+    public string RepairCode { get; set; } = string.Empty;
+    public string CustomerName { get; set; } = string.Empty;
+    public string DeviceType { get; set; } = string.Empty;
+    public string DeviceModel { get; set; } = string.Empty;
+    public string ProblemDescription { get; set; } = string.Empty;
+    public string Status { get; set; } = string.Empty;
+    public DateTime ReceivedDate { get; set; }
+    public DateTime? CompletedDate { get; set; }
+    public decimal EstimatedCost { get; set; }
+    public decimal PaidAmount { get; set; }
+}
+

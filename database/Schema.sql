@@ -535,7 +535,7 @@ GO
 -- Insert Default Admin User (Password: admin123)
 INSERT INTO JTC_Users (Username, PasswordHash, FullName, RoleId, IsActive) VALUES
 ('admin', '$2a$11$rBFR8K8n2PqkEQIZc8kz7.vDwlVUz8wd3KPzJzYqL2KG5V5P5Y5me', 'System Administrator', 1, 1),
-('cashier1', '$2a$11$rBFR8K8n2PqkEQIZc8kz7.vDwlVUz8wd3KPzJzYqL2KG5V5P5Y5me', 'Ahmad Ali', 3, 1);
+('cashier1', '$2a$11$rBFR8K8n2PqkEQIZc8kz7.vDwlVUz8wd3KPzJzYqL2KG5V5P5Y5me', 'Mansoor', 3, 1);
 GO
 
 -- Insert Price Tiers

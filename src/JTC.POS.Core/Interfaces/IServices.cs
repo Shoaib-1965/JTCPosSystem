@@ -122,6 +122,21 @@ public interface IRepairService
 }
 
 /// <summary>
+/// Purchase service interface
+/// </summary>
+public interface IPurchaseService
+{
+    Task<string> GeneratePurchaseCodeAsync();
+    Task<int> CreatePurchaseAsync(Purchase purchase);
+    Task<bool> UpdatePurchaseAsync(Purchase purchase);
+    Task<Purchase?> GetPurchaseByIdAsync(int purchaseId);
+    Task<List<Purchase>> GetAllPurchasesAsync(DateTime? fromDate = null, DateTime? toDate = null);
+    Task<List<Purchase>> GetPurchasesBySupplierAsync(int supplierId);
+    Task<bool> ReceiveStockAsync(int purchaseId, int userId);
+    Task<bool> DeletePurchaseAsync(int purchaseId);
+}
+
+/// <summary>
 /// Audit logging interface
 /// </summary>
 public interface IAuditService

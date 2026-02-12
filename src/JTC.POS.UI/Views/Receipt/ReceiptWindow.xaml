@@ -1,0 +1,210 @@
+<Window x:Class="JTC.POS.UI.Views.Receipt.ReceiptWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
+        Title="Receipt"
+        Width="420" SizeToContent="Height"
+        WindowStartupLocation="CenterScreen"
+        ResizeMode="NoResize"
+        Background="#FAFAFA">
+
+    <Window.Resources>
+        <Style x:Key="ReceiptText" TargetType="TextBlock">
+            <Setter Property="FontFamily" Value="Consolas, Courier New"/>
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="Foreground" Value="#212121"/>
+        </Style>
+        <Style x:Key="ReceiptBold" TargetType="TextBlock" BasedOn="{StaticResource ReceiptText}">
+            <Setter Property="FontWeight" Value="Bold"/>
+        </Style>
+        <Style x:Key="DashedLine" TargetType="TextBlock" BasedOn="{StaticResource ReceiptText}">
+            <Setter Property="Text" Value="────────────────────────────────────────"/>
+            <Setter Property="Foreground" Value="#9E9E9E"/>
+        </Style>
+    </Window.Resources>
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Printable Receipt Content -->
+        <Border x:Name="ReceiptContent" Grid.Row="0" Background="White" 
+                BorderBrush="#E0E0E0" BorderThickness="1" Margin="10"
+                Padding="20">
+            <StackPanel>
+                <!-- Shop Header - Urdu -->
+                <TextBlock Text="جوناید ٹیلی کام" 
+                           FontSize="22" FontWeight="Bold" 
+                           HorizontalAlignment="Center" Foreground="#1A237E"
+                           FlowDirection="RightToLeft"
+                           FontFamily="Segoe UI, Arial"/>
+
+                <!-- Shop Name English -->
+                <TextBlock Text="JUNAID TELECOM" 
+                           FontSize="18" FontWeight="Bold" 
+                           HorizontalAlignment="Center" Foreground="#3F51B5"
+                           Margin="0,2,0,0"/>
+
+                <!-- Contact Info -->
+                <TextBlock Text="📞 03457701965 | 03488651965" 
+                           FontSize="11" HorizontalAlignment="Center" 
+                           Foreground="#616161" Margin="0,4,0,0"/>
+                <TextBlock Text="Mobile Accessories &amp; Repairs"
+                           FontSize="10" HorizontalAlignment="Center"
+                           Foreground="#9E9E9E" Margin="0,2,0,8"/>
+
+                <TextBlock Style="{StaticResource DashedLine}"/>
+
+                <!-- Bill Info -->
+                <Grid Margin="0,6">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition/>
+                        <RowDefinition/>
+                        <RowDefinition/>
+                        <RowDefinition/>
+                    </Grid.RowDefinitions>
+
+                    <TextBlock Grid.Row="0" Grid.Column="0" Text="Bill #: " Style="{StaticResource ReceiptText}"/>
+                    <TextBlock Grid.Row="0" Grid.Column="1" x:Name="txtBillCode" Style="{StaticResource ReceiptBold}" HorizontalAlignment="Right"/>
+
+                    <TextBlock Grid.Row="1" Grid.Column="0" Text="Date: " Style="{StaticResource ReceiptText}"/>
+                    <TextBlock Grid.Row="1" Grid.Column="1" x:Name="txtDate" Style="{StaticResource ReceiptText}" HorizontalAlignment="Right"/>
+
+                    <TextBlock Grid.Row="2" Grid.Column="0" Text="Cashier: " Style="{StaticResource ReceiptText}"/>
+                    <TextBlock Grid.Row="2" Grid.Column="1" x:Name="txtCashier" Style="{StaticResource ReceiptText}" HorizontalAlignment="Right"/>
+
+                    <TextBlock Grid.Row="3" Grid.Column="0" Text="Customer: " Style="{StaticResource ReceiptText}"/>
+                    <TextBlock Grid.Row="3" Grid.Column="1" x:Name="txtCustomer" Style="{StaticResource ReceiptText}" HorizontalAlignment="Right"/>
+                </Grid>
+
+                <TextBlock Style="{StaticResource DashedLine}"/>
+
+                <!-- Column Headers -->
+                <Grid Margin="0,6,0,4">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="40"/>
+                        <ColumnDefinition Width="70"/>
+                        <ColumnDefinition Width="80"/>
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Grid.Column="0" Text="Item" Style="{StaticResource ReceiptBold}"/>
+                    <TextBlock Grid.Column="1" Text="Qty" Style="{StaticResource ReceiptBold}" HorizontalAlignment="Center"/>
+                    <TextBlock Grid.Column="2" Text="Price" Style="{StaticResource ReceiptBold}" HorizontalAlignment="Right"/>
+                    <TextBlock Grid.Column="3" Text="Total" Style="{StaticResource ReceiptBold}" HorizontalAlignment="Right"/>
+                </Grid>
+
+                <TextBlock Text="- - - - - - - - - - - - - - - - - - - -" 
+                           Foreground="#BDBDBD" Style="{StaticResource ReceiptText}"/>
+
+                <!-- Items List -->
+                <ItemsControl x:Name="itemsList">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <Grid Margin="0,2">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="40"/>
+                                    <ColumnDefinition Width="70"/>
+                                    <ColumnDefinition Width="80"/>
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Grid.Column="0" Text="{Binding ProductName}" 
+                                           Style="{StaticResource ReceiptText}" TextTrimming="CharacterEllipsis"/>
+                                <TextBlock Grid.Column="1" Text="{Binding Quantity}" 
+                                           Style="{StaticResource ReceiptText}" HorizontalAlignment="Center"/>
+                                <TextBlock Grid.Column="2" Text="{Binding UnitPrice, StringFormat='{}{0:N0}'}" 
+                                           Style="{StaticResource ReceiptText}" HorizontalAlignment="Right"/>
+                                <TextBlock Grid.Column="3" Text="{Binding LineTotal, StringFormat='{}{0:N0}'}" 
+                                           Style="{StaticResource ReceiptText}" HorizontalAlignment="Right"/>
+                            </Grid>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+
+                <TextBlock Style="{StaticResource DashedLine}" Margin="0,6,0,0"/>
+
+                <!-- Totals -->
+                <StackPanel Margin="0,6,0,0">
+                    <Grid>
+                        <TextBlock Text="Subtotal:" Style="{StaticResource ReceiptText}"/>
+                        <TextBlock x:Name="txtSubTotal" Style="{StaticResource ReceiptText}" HorizontalAlignment="Right"/>
+                    </Grid>
+                    <Grid x:Name="rowDiscount" Visibility="Collapsed">
+                        <TextBlock Text="Discount:" Style="{StaticResource ReceiptText}" Foreground="#E53935"/>
+                        <TextBlock x:Name="txtDiscount" Style="{StaticResource ReceiptText}" HorizontalAlignment="Right" Foreground="#E53935"/>
+                    </Grid>
+                    <Grid x:Name="rowTax" Visibility="Collapsed">
+                        <TextBlock Text="Tax:" Style="{StaticResource ReceiptText}"/>
+                        <TextBlock x:Name="txtTax" Style="{StaticResource ReceiptText}" HorizontalAlignment="Right"/>
+                    </Grid>
+
+                    <TextBlock Text="- - - - - - - - - - - - - - - - - - - -" 
+                               Foreground="#BDBDBD" Style="{StaticResource ReceiptText}"/>
+
+                    <Grid Margin="0,4">
+                        <TextBlock Text="TOTAL:" Style="{StaticResource ReceiptBold}" FontSize="16"/>
+                        <TextBlock x:Name="txtTotal" Style="{StaticResource ReceiptBold}" FontSize="16" 
+                                   HorizontalAlignment="Right" Foreground="#1B5E20"/>
+                    </Grid>
+
+                    <TextBlock Text="- - - - - - - - - - - - - - - - - - - -" 
+                               Foreground="#BDBDBD" Style="{StaticResource ReceiptText}"/>
+
+                    <Grid>
+                        <TextBlock Text="Payment:" Style="{StaticResource ReceiptText}"/>
+                        <TextBlock x:Name="txtPaymentMethod" Style="{StaticResource ReceiptText}" HorizontalAlignment="Right"/>
+                    </Grid>
+                    <Grid>
+                        <TextBlock Text="Paid:" Style="{StaticResource ReceiptText}"/>
+                        <TextBlock x:Name="txtPaid" Style="{StaticResource ReceiptText}" HorizontalAlignment="Right"/>
+                    </Grid>
+                    <Grid x:Name="rowChange" Visibility="Collapsed">
+                        <TextBlock Text="Change:" Style="{StaticResource ReceiptBold}" Foreground="#E65100"/>
+                        <TextBlock x:Name="txtChange" Style="{StaticResource ReceiptBold}" HorizontalAlignment="Right" Foreground="#E65100"/>
+                    </Grid>
+                </StackPanel>
+
+                <TextBlock Style="{StaticResource DashedLine}" Margin="0,8,0,0"/>
+
+                <!-- Footer -->
+                <TextBlock Text="Thank you for your purchase!" 
+                           FontSize="13" FontWeight="SemiBold"
+                           HorizontalAlignment="Center" Foreground="#3F51B5" Margin="0,8,0,0"/>
+                <TextBlock Text="شکریہ — اللہ آپ کو برکت دے" 
+                           FontSize="12" HorizontalAlignment="Center" 
+                           Foreground="#757575" Margin="0,4,0,0"
+                           FlowDirection="RightToLeft"
+                           FontFamily="Segoe UI, Arial"/>
+                <TextBlock Text="Exchange within 7 days with receipt"
+                           FontSize="9" HorizontalAlignment="Center"
+                           Foreground="#9E9E9E" Margin="0,6,0,0"/>
+            </StackPanel>
+        </Border>
+
+        <!-- Action Buttons -->
+        <StackPanel Grid.Row="1" Orientation="Horizontal" HorizontalAlignment="Center" Margin="10,0,10,15">
+            <Button x:Name="btnPrint" Click="PrintReceipt_Click" 
+                    Style="{StaticResource MaterialDesignRaisedButton}"
+                    Background="#3F51B5" Foreground="White"
+                    Width="140" Height="40" Margin="5">
+                <StackPanel Orientation="Horizontal">
+                    <materialDesign:PackIcon Kind="Printer" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                    <TextBlock Text="Print" VerticalAlignment="Center"/>
+                </StackPanel>
+            </Button>
+            <Button Click="Close_Click"
+                    Style="{StaticResource MaterialDesignOutlinedButton}"
+                    Width="140" Height="40" Margin="5">
+                <StackPanel Orientation="Horizontal">
+                    <materialDesign:PackIcon Kind="Close" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                    <TextBlock Text="Close" VerticalAlignment="Center"/>
+                </StackPanel>
+            </Button>
+        </StackPanel>
+    </Grid>
+</Window>

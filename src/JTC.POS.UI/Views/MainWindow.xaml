@@ -150,22 +150,29 @@
 
                 <!-- User & Logout -->
                 <Border Grid.Row="2" Padding="12" BorderBrush="#E0E0E0" BorderThickness="0,1,0,0">
-                    <Grid>
-                        <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="*" />
-                            <ColumnDefinition Width="Auto" />
-                        </Grid.ColumnDefinitions>
+                    <StackPanel>
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
 
-                        <StackPanel Grid.Column="0" Visibility="{Binding IsDrawerOpen, Converter={StaticResource BooleanToVisibilityConverter}}">
-                            <TextBlock Text="{Binding UserName}" FontWeight="SemiBold" FontSize="13" />
-                            <TextBlock Text="{Binding UserRole}" FontSize="11" Foreground="#757575" />
-                        </StackPanel>
+                            <StackPanel Grid.Column="0" Visibility="{Binding IsDrawerOpen, Converter={StaticResource BooleanToVisibilityConverter}}">
+                                <TextBlock Text="{Binding UserName}" FontWeight="SemiBold" FontSize="13" />
+                                <TextBlock Text="{Binding UserRole}" FontSize="11" Foreground="#757575" />
+                            </StackPanel>
 
-                        <Button Grid.Column="1" Style="{StaticResource MaterialDesignIconButton}"
-                                Command="{Binding LogoutCommand}" ToolTip="Logout">
-                            <materialDesign:PackIcon Kind="Logout" />
-                        </Button>
-                    </Grid>
+                            <Button Grid.Column="1" Style="{StaticResource MaterialDesignIconButton}"
+                                    Command="{Binding LogoutCommand}" ToolTip="Logout">
+                                <materialDesign:PackIcon Kind="Logout" />
+                            </Button>
+                        </Grid>
+                        
+                        <!-- Version -->
+                        <TextBlock Text="V1.01" FontSize="10" Foreground="#9E9E9E" 
+                                   HorizontalAlignment="Center" Margin="0,8,0,0"
+                                   Visibility="{Binding IsDrawerOpen, Converter={StaticResource BooleanToVisibilityConverter}}" />
+                    </StackPanel>
                 </Border>
             </Grid>
         </Border>

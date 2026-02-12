@@ -184,6 +184,16 @@ public partial class SalesViewModel : ViewModelBase
         }
     }
 
+    partial void OnSelectedSearchResultChanged(ProductSearchDto? value)
+    {
+        // Auto-add product to cart when selected from search results
+        if (value != null)
+        {
+            _ = AddProductToCartAsync(value);
+            SelectedSearchResult = null; // Reset for next selection
+        }
+    }
+
     #endregion
 
     #region Cart Operations
@@ -415,13 +425,19 @@ public partial class SalesViewModel : ViewModelBase
                 SoundHelper.PlaySuccessSound();
                 ShowSuccess($"Sale completed! Bill: {result.SaleCode}");
 
-                // Reset session
+                // Show printable receipt
+                var cashierName = session?.FullName ?? "Cashier";
+                var receiptWindow = new Views.Receipt.ReceiptWindow();
+                receiptWindow.LoadReceipt(CurrentSession, result, SelectedPaymentMethod, TenderedAmount, cashierName);
+
+                // Reset session before showing receipt (so user can start new sale)
+                var sessionCopy = CurrentSession;
                 ClearCart();
                 TenderedAmount = 0;
                 ChangeAmount = result.ChangeAmount;
 
-                // TODO: Print receipt
-                // TODO: Show WhatsApp share option
+                receiptWindow.Owner = System.Windows.Application.Current.MainWindow;
+                receiptWindow.ShowDialog();
             }
             else
             {
